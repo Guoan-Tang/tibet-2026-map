@@ -1,0 +1,1747 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="referrer" content="no-referrer" />
+  <title>西藏林芝达林村→易贡尼屋·依嘎·炯拉措·萨普·骷髅墙·纳木错→拉萨自驾地图</title>
+  <style>
+/*__LEAFLET_CSS__*/
+  </style>
+  <style>
+    :root {
+      --surface: rgba(255, 255, 255, 0.96);
+      --surface-soft: #f8fafc;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: rgba(15, 23, 42, 0.09);
+      --accent: #0f766e;
+      --shadow-lg: 0 18px 42px rgba(15, 23, 42, 0.22);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.14);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+      color: var(--text);
+      background: #0f172a;
+    }
+
+    .app {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+    }
+
+    #map-container {
+      flex: 1;
+      width: 100%;
+      height: 100%;
+      position: relative;
+      background: #dbeafe;
+      z-index: 1;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      bottom: 14px;
+      width: 404px;
+      max-width: calc(100vw - 28px);
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      z-index: 600;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+      overflow: hidden;
+    }
+
+    .sidebar.collapsed {
+      transform: translateX(calc(-100% - 24px));
+      pointer-events: none;
+      opacity: 0;
+    }
+
+    .sidebar-header {
+      padding: 15px 16px 11px;
+      background: linear-gradient(135deg, #0b2e33 0%, #0f766e 56%, #1e3a5f 100%);
+      color: #ffffff;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .badge-row {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-bottom: 5px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      color: #f0fdfa;
+    }
+
+    .sidebar-header h1 {
+      font-size: 17.5px;
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+    }
+
+    .sidebar-header p {
+      margin-top: 3px;
+      font-size: 11.8px;
+      color: rgba(240, 253, 250, 0.88);
+      line-height: 1.4;
+    }
+
+    .icon-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      margin-top: 9px;
+    }
+
+    .stat-pill {
+      background: rgba(255, 255, 255, 0.13);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 9px;
+      padding: 6px 8px;
+    }
+
+    .stat-pill .label {
+      font-size: 10px;
+      color: rgba(240, 253, 250, 0.8);
+    }
+
+    .stat-pill .val {
+      font-size: 12.2px;
+      font-weight: 700;
+      margin-top: 2px;
+      color: #ffffff;
+    }
+
+    /* Day tabs pinned */
+    .controls {
+      padding: 8px 12px 7px;
+      border-bottom: 1px solid var(--border);
+      background: #ffffff;
+    }
+
+    .day-tabs {
+      display: flex;
+      gap: 5px;
+      overflow-x: auto;
+      padding-bottom: 1px;
+      scrollbar-width: none;
+    }
+
+    .day-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .day-tab {
+      border: 1px solid #e2e8f0;
+      background: #f8fafc;
+      color: var(--text-muted);
+      font-size: 11.2px;
+      font-weight: 600;
+      padding: 5px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .day-tab:hover {
+      border-color: #94a3b8;
+      color: var(--text);
+    }
+
+    .day-tab.active {
+      background: var(--tab-color, #0f766e);
+      border-color: var(--tab-color, #0f766e);
+      color: #ffffff;
+      box-shadow: 0 3px 9px rgba(15, 23, 42, 0.16);
+    }
+
+    .day-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--tab-color, #0f766e);
+      flex-shrink: 0;
+    }
+
+    .day-tab.active .day-dot {
+      background: #ffffff;
+    }
+
+    /* Unified scrollable body */
+    .sidebar-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 9px 11px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      background: #f8fafc;
+    }
+
+    .sidebar-body::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .sidebar-body::-webkit-scrollbar-thumb {
+      background: rgba(100, 116, 139, 0.25);
+      border-radius: 999px;
+    }
+
+    /* Dedicated Nightly Sleeping Altitude Card */
+    .sleep-alt-card {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 13px;
+      padding: 10px 11px 8px;
+      box-shadow: 0 3px 12px rgba(15, 23, 42, 0.05);
+    }
+
+    .sleep-alt-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .sleep-alt-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .sleep-alt-controls {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .pill-toggle {
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 3px 7px;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #334155;
+      cursor: pointer;
+    }
+
+    .pill-toggle.active {
+      background: #ea580c;
+      border-color: #ea580c;
+      color: #ffffff;
+    }
+
+    .sleep-alt-legend {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-wrap: wrap;
+      font-size: 10.2px;
+      color: #475569;
+      margin-bottom: 4px;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .legend-swatch {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+
+    .sleep-alt-detail {
+      margin-top: 5px;
+      padding: 6px 8px;
+      border-radius: 8px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      font-size: 11px;
+      color: #334155;
+      line-height: 1.45;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .delta-badge {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* Day Summary Banner */
+    .day-banner {
+      padding: 9px 11px;
+      border-radius: 12px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      font-size: 12px;
+      line-height: 1.48;
+      color: #1e293b;
+    }
+
+    .day-banner-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .day-banner-title {
+      font-weight: 700;
+      font-size: 12.8px;
+      color: #0f172a;
+    }
+
+    .day-banner-drive {
+      font-size: 10.8px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: #ccfbf1;
+      color: #0f766e;
+      white-space: nowrap;
+    }
+
+    .day-banner-meta {
+      font-size: 11.4px;
+      color: #475569;
+      margin-bottom: 4px;
+    }
+
+    .day-banner-alert {
+      margin-top: 5px;
+      padding: 6px 8px;
+      border-radius: 8px;
+      background: #fef3c7;
+      border: 1px solid #fde68a;
+      color: #92400e;
+      font-size: 11px;
+      line-height: 1.45;
+    }
+
+    .day-banner-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 7px;
+    }
+
+    .branch-chip {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .branch-chip.active {
+      background: #7c3aed;
+      border-color: #7c3aed;
+      color: #ffffff;
+    }
+
+    /* Spot list */
+    .spot-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .spot-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 10px 11px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .spot-card:hover {
+      border-color: #5eead4;
+      box-shadow: 0 5px 14px rgba(15, 23, 42, 0.06);
+      transform: translateY(-1px);
+    }
+
+    .spot-card.active {
+      border-color: var(--accent);
+      background: #f0fdfa;
+      box-shadow: 0 5px 16px rgba(15, 118, 110, 0.14);
+    }
+
+    .spot-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+    }
+
+    .spot-index {
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .spot-main {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .spot-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .spot-name {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.3;
+    }
+
+    .spot-day-tag {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .spot-meta {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+      margin-top: 3px;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .spot-desc {
+      margin-top: 5px;
+      font-size: 11.7px;
+      color: #334155;
+      line-height: 1.48;
+    }
+
+    .spot-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 7px;
+      flex-wrap: wrap;
+    }
+
+    .mini-btn {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 7px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #0f172a;
+      text-decoration: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .mini-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: #f0fdfa;
+    }
+
+    .mini-btn.primary {
+      background: #0f766e;
+      border-color: #0f766e;
+      color: #ffffff;
+    }
+
+    .mini-btn.primary:hover {
+      background: #115e59;
+      color: #ffffff;
+    }
+
+    /* Footer tips */
+    .footer-drawers {
+      border-top: 1px solid var(--border);
+      background: #ffffff;
+      padding: 7px 12px;
+    }
+
+    .tips-toggle-btn {
+      width: 100%;
+      border: none;
+      background: transparent;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.8px;
+      font-weight: 700;
+      color: #0f172a;
+      cursor: pointer;
+    }
+
+    .tips-list {
+      display: none;
+      margin-top: 7px;
+      font-size: 11.2px;
+      color: #475569;
+      line-height: 1.55;
+      max-height: 145px;
+      overflow-y: auto;
+      padding-left: 15px;
+    }
+
+    .tips-list.open {
+      display: block;
+    }
+
+    .tips-list li {
+      margin-bottom: 4px;
+    }
+
+    /* Floating controls */
+    .floating-left-toggle {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      z-index: 610;
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 11px;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      background: var(--surface);
+      box-shadow: var(--shadow-md);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .floating-left-toggle.visible {
+      display: inline-flex;
+    }
+
+    .map-toolbar {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      z-index: 610;
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .toolbar-chip {
+      height: 34px;
+      padding: 0 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      background: var(--surface);
+      backdrop-filter: blur(10px);
+      box-shadow: var(--shadow-md);
+      color: var(--text);
+      font-size: 11.8px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+
+    .toolbar-chip.active {
+      background: #0f172a;
+      color: #ffffff;
+      border-color: #0f172a;
+    }
+
+    /* Custom Marker */
+    .trip-div-icon {
+      background: transparent;
+      border: none;
+    }
+
+    .map-pin {
+      position: relative;
+      transform: translate(-50%, -100%);
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.16s ease;
+    }
+
+    .map-pin:hover,
+    .map-pin.selected {
+      transform: translate(-50%, -100%) scale(1.12);
+    }
+
+    .map-pin-bubble {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px 3px 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.96);
+      border: 2px solid var(--pin-color, #0f766e);
+      box-shadow: 0 5px 14px rgba(15, 23, 42, 0.3);
+      white-space: nowrap;
+    }
+
+    .map-pin-bubble.compact {
+      padding: 2px;
+      gap: 0;
+    }
+
+    .map-pin.selected .map-pin-bubble {
+      background: var(--pin-color, #0f766e);
+      color: #ffffff;
+    }
+
+    .map-pin-num {
+      min-width: 19px;
+      height: 19px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: var(--pin-color, #0f766e);
+      color: #ffffff;
+      font-size: 10.5px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .map-pin-bubble.compact .map-pin-num {
+      min-width: 21px;
+      height: 21px;
+    }
+
+    .map-pin.selected .map-pin-num {
+      background: #ffffff;
+      color: var(--pin-color, #0f766e);
+    }
+
+    .map-pin-label {
+      font-size: 11.2px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .map-pin.selected .map-pin-label {
+      color: #ffffff;
+    }
+
+    .map-pin-tail {
+      width: 0;
+      height: 0;
+      border-left: 5px solid transparent;
+      border-right: 5px solid transparent;
+      border-top: 7px solid var(--pin-color, #0f766e);
+      margin-top: -1px;
+    }
+
+    /* Popup */
+    .leaflet-popup-content-wrapper {
+      border-radius: 14px;
+      box-shadow: var(--shadow-lg);
+      padding: 0;
+    }
+
+    .leaflet-popup-content {
+      margin: 12px 13px;
+      width: 264px !important;
+    }
+
+    .iw-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 5px;
+    }
+
+    .iw-title {
+      font-size: 13.8px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .iw-tag {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .iw-meta {
+      font-size: 11.4px;
+      color: #475569;
+      margin-bottom: 6px;
+      line-height: 1.5;
+    }
+
+    .iw-desc {
+      font-size: 11.8px;
+      color: #1e293b;
+      line-height: 1.5;
+      margin-bottom: 7px;
+    }
+
+    .iw-tip {
+      font-size: 11px;
+      color: #92400e;
+      background: #fef3c7;
+      border-radius: 8px;
+      padding: 6px 8px;
+      margin-bottom: 9px;
+      line-height: 1.45;
+    }
+
+    .iw-actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    .iw-actions a,
+    .iw-actions button {
+      flex: 1;
+      text-align: center;
+      font-size: 11.4px;
+      font-weight: 600;
+      padding: 7px 8px;
+      border-radius: 8px;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .iw-nav {
+      background: #0f766e;
+      color: #ffffff !important;
+      border: none;
+    }
+
+    .iw-drive {
+      background: #f1f5f9;
+      color: #0f172a;
+      border: 1px solid #cbd5e1;
+    }
+
+    .leaflet-control-attribution {
+      font-size: 10px !important;
+      background: rgba(255, 255, 255, 0.85) !important;
+      border-radius: 6px 0 0 0;
+    }
+
+    .toast {
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: rgba(15, 23, 42, 0.92);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 8px 15px;
+      border-radius: 999px;
+      box-shadow: var(--shadow-md);
+      z-index: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      max-width: 90vw;
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 820px) {
+      .sidebar {
+        top: auto;
+        left: 10px;
+        right: 10px;
+        bottom: 10px;
+        width: auto;
+        max-width: none;
+        height: 48vh;
+      }
+
+      .sidebar.collapsed {
+        transform: translateY(calc(100% + 20px));
+      }
+
+      .sidebar-header {
+        padding: 10px 13px 8px;
+      }
+
+      .sidebar-header h1 {
+        font-size: 15px;
+      }
+
+      .stats-bar {
+        display: none;
+      }
+
+      .map-toolbar {
+        top: 10px;
+        left: 10px;
+        right: 10px;
+        gap: 5px;
+        flex-wrap: nowrap;
+        justify-content: flex-end;
+      }
+
+      .toolbar-chip {
+        height: 30px;
+        padding: 0 7px;
+        font-size: 11px;
+        border-radius: 9px;
+      }
+
+      .floating-left-toggle {
+        top: 46px;
+        left: 10px;
+        height: 30px;
+        padding: 0 9px;
+        font-size: 11px;
+      }
+
+      .leaflet-popup-content {
+        width: 226px !important;
+      }
+
+      .leaflet-bottom.leaflet-right {
+        bottom: calc(48vh + 16px) !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div id="map-container"></div>
+
+    <button id="open-sidebar-btn" class="floating-left-toggle" type="button">
+      <span>🗺️</span>
+      <span>展开行程与海拔图</span>
+    </button>
+
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-header">
+        <div class="header-top">
+          <div>
+            <div class="badge-row">
+              <span class="badge">2026.12.25 – 2027.01.03</span>
+              <span class="badge">零边防证 · 过路费 ¥0</span>
+            </div>
+            <h1>藏东南·易贡尼屋·萨普·纳木错大环线</h1>
+            <p>林芝达林村进 → 依嘎/炯拉措/萨普/骷髅墙 → 拉萨出</p>
+          </div>
+          <button id="close-sidebar-btn" class="icon-btn" type="button" title="收起侧栏">✕</button>
+        </div>
+
+        <div class="stats-bar">
+          <div class="stat-pill">
+            <div class="label">环线里程</div>
+            <div class="val">约 1,860 km</div>
+          </div>
+          <div class="stat-pill">
+            <div class="label">最高住宿海拔</div>
+            <div class="val">当雄 4200m</div>
+          </div>
+          <div class="stat-pill">
+            <div class="label">冬游门票</div>
+            <div class="val">A级景区免票</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div id="day-tabs" class="day-tabs"></div>
+      </div>
+
+      <div class="sidebar-body">
+        <!-- Dedicated Nightly Sleeping Altitude Chart Card -->
+        <section id="sleep-alt-card" class="sleep-alt-card">
+          <div class="sleep-alt-head">
+            <div class="sleep-alt-title">🏔️ 每晚住宿海拔变化图（9 晚）</div>
+            <div class="sleep-alt-controls">
+              <button id="toggle-day-peaks-btn" class="pill-toggle" type="button" title="叠加显示白天翻越垭口与景区最高海拔">叠加白天高点</button>
+            </div>
+          </div>
+          <div class="sleep-alt-legend">
+            <span class="legend-item"><span class="legend-swatch" style="background:#16a34a"></span>&lt;3000m 舒适</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:#d97706"></span>3000–3800m 适应</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:#dc2626"></span>&gt;3800m 供氧警戒</span>
+          </div>
+          <svg id="sleep-alt-svg" viewBox="0 0 366 138" width="100%" height="132"></svg>
+          <div id="sleep-alt-detail" class="sleep-alt-detail"></div>
+        </section>
+
+        <div id="day-banner" class="day-banner"></div>
+        <div id="spot-list" class="spot-list"></div>
+      </div>
+
+      <div class="footer-drawers">
+        <button id="tips-toggle-btn" class="tips-toggle-btn" type="button">
+          <span>⚠️ 2026 冬季穿越铁律与景区禁忌（必看）</span>
+          <span id="tips-arrow">展开 ▾</span>
+        </button>
+        <ul id="tips-list" class="tips-list">
+          <li><strong>车辆刚需</strong>：八盖→尼屋 50 km 碎石临崖越野段 + 依嘎冰川土路 + 藏北冰雪路，请提前与林芝接机方确认<strong>高底盘硬派四驱越野车 + 匹配防滑链 + -25℃玻璃水</strong>。</li>
+          <li><strong>布达拉宫预约</strong>：冬游免大门票但需官方微信小程序<strong>提前约 10 天实名预约</strong>（01/02 周六正常开放）。</li>
+          <li><strong>白普隆沟时间</strong>：每日 08:00–14:00 驾车进山，14:00 后只出不进；冬季轻松玩牧场+前段蓝冰湖。</li>
+          <li><strong>文化与安全红线</strong>：西藏所有活体天葬台严禁围观拍摄；<strong>达木寺骷髅墙园内严禁拍照录像</strong>；萨普冰川核心区禁入；纳木错结冰湖面严禁踏冰。</li>
+          <li><strong>应急 Plan B</strong>：12/27 晚在易贡乡核实次日八盖→尼屋通行，若大雪封路可改走波密→洛隆→边坝（地图上可一键切换预览）。</li>
+        </ul>
+      </div>
+    </aside>
+
+    <div class="map-toolbar">
+      <button id="layer-sat-btn" class="toolbar-chip active" type="button">🛰️ 卫星图</button>
+      <button id="layer-topo-btn" class="toolbar-chip" type="button">⛰️ 地形图</button>
+      <button id="layer-std-btn" class="toolbar-chip" type="button">🗺️ 标准图</button>
+      <button id="fit-view-btn" class="toolbar-chip" type="button">🎯 全览</button>
+    </div>
+
+    <div id="toast" class="toast"></div>
+  </div>
+
+  <script>
+/*__LEAFLET_JS__*/
+  </script>
+  <script>
+    const V7_ROUTES = /*__TRIP_ROUTES_JSON__*/;
+
+    // 9 consecutive nights sleeping altitude data
+    const NIGHT_STAYS = [
+      { night: 1, date: "12/25", dayId: "d0", spotId: "dalin", name: "达林村", alt: 2900, dayPeak: 2950, dayPeakName: "林芝/达林", note: "落地低海拔适应，看南迦巴瓦日落" },
+      { night: 2, date: "12/26", dayId: "d1", spotId: "bomi", name: "波密", alt: 2725, dayPeak: 4728, dayPeakName: "色季拉山口", note: "天然森林氧吧，全线最舒适" },
+      { night: 3, date: "12/27", dayId: "d2", spotId: "yigong", name: "易贡", alt: 2250, dayPeak: 3500, dayPeakName: "白普隆沟口", note: "全程最低暖谷，穿越前最佳蓄力夜" },
+      { night: 4, date: "12/28", dayId: "d3", spotId: "niwu", name: "尼屋", alt: 3600, dayPeak: 3950, dayPeakName: "八盖穿越段", note: "首次上 3600m（+1350m），放慢步速防受凉" },
+      { night: 5, date: "12/29", dayId: "d4", spotId: "bianba", name: "边坝", alt: 3650, dayPeak: 4400, dayPeakName: "依嘎/炯拉措", note: "连睡两晚 3600m 级，完美缓冲适应" },
+      { night: 6, date: "12/30", dayId: "d5", spotId: "biru", name: "比如", alt: 4000, dayPeak: 4700, dayPeakName: "萨普外湖", note: "首次跨入 4000m，优先订供氧地暖酒店" },
+      { night: 7, date: "12/31", dayId: "d6", spotId: "damxung", name: "当雄", alt: 4200, dayPeak: 4550, dayPeakName: "那曲高原", note: "全程最高宿地（跨年夜），务必供氧地暖！" },
+      { night: 8, date: "01/01", dayId: "d7", spotId: "lhasa", name: "拉萨", alt: 3650, dayPeak: 5190, dayPeakName: "那根拉山口", note: "降海拔 550m 回拉萨，体感大幅轻松" },
+      { night: 9, date: "01/02", dayId: "d8", spotId: "lhasa", name: "拉萨", alt: 3650, dayPeak: 4300, dayPeakName: "甘丹寺(可选)", note: "拉萨从容慢游布宫，次日轻松返程" }
+    ];
+
+    const DAYS = [
+      {
+        id: "all",
+        short: "全程概览",
+        date: "12/25–01/03",
+        color: "#0f766e",
+        title: "林芝达林村 → 易贡尼屋·依嘎·炯拉措·萨普·骷髅墙·纳木错 → 拉萨",
+        driveText: "约 1,860 km · ¥0",
+        stay: "10天单向零回头路大环线 · 含 9 晚科学渐进住宿海拔曲线",
+        hasPlanB: true
+      },
+      {
+        id: "d0",
+        short: "12/25 抵达",
+        date: "12/25 周五",
+        color: "#0284c7",
+        title: "林芝米林机场（接机交车取氧）→ 达林村",
+        driveText: "90.3 km · 2小时16分",
+        stay: "宿：达林村（2900m）· 无遮挡守南迦巴瓦日落金山",
+        alert: "早航班时间宽裕可顺路逛红教名寺「喇嘛岭寺」（总计 141.4 km / 3h16m）。",
+        fromId: "lz_airport",
+        toId: "dalin",
+        routeKeys: ["d0"]
+      },
+      {
+        id: "d1",
+        short: "12/26 D1",
+        date: "12/26 周六",
+        color: "#0891b2",
+        title: "达林村（日出）→ 色季拉山 → 鲁朗 → 古乡湖 → 波密",
+        driveText: "305.3 km · 6小时27分",
+        stay: "宿：波密县城（2725m，低海拔森林氧吧）· 建议 8:45 出发",
+        fromId: "dalin",
+        toId: "bomi",
+        routeKeys: ["d1"]
+      },
+      {
+        id: "d2",
+        short: "12/27 D2",
+        date: "12/27 周日",
+        color: "#0f766e",
+        title: "波密 → 倾多寺 → 白普隆沟 → 下午进驻易贡乡",
+        driveText: "白普隆往返 107 km + 至易贡 129.7 km",
+        stay: "宿：易贡乡（2250m 全程最低暖谷）· 晚间核实次日八盖—尼屋路况",
+        alert: "⚠️ 白普隆沟每日 08:00–14:00 允许驾车进山、14:00 后只出不进；下午回波密加满油后再进易贡。",
+        fromId: "bomi",
+        toId: "yigong",
+        routeKeys: ["d2_a", "d2_b"]
+      },
+      {
+        id: "d3",
+        short: "12/28 D3",
+        date: "12/28 周一",
+        color: "#16a34a",
+        title: "易贡藏布大峡谷穿越：易贡 → 八盖 → 尼屋乡",
+        driveText: "111.1 km · 4小时41分",
+        stay: "宿：嘉黎县尼屋乡（3600m）· 全程白天慢行零夜路",
+        alert: "⚠️ 后段八盖→尼屋约 50 km 非铺装碎石临崖路，需硬派四驱+防滑链；如遇大雪封山可启用下方「洛隆 Plan B」。",
+        fromId: "yigong",
+        toId: "niwu",
+        routeKeys: ["d3"],
+        hasPlanB: true
+      },
+      {
+        id: "d4",
+        short: "12/29 D4",
+        date: "12/29 周二",
+        color: "#ca8a04",
+        title: "尼屋 → 依嘎冰川（往返）→ 金岭 → 炯拉措 → 边坝",
+        driveText: "依嘎往返 ~96 km + 至边坝 161.8 km / 3h54m",
+        stay: "宿：边坝县城（3650m）· 连睡两晚 3600m 级超稳妥",
+        alert: "上午 8:00 探依嘎冰川（48 km 土路单程 ~1.5h，严禁上冰面）；下午经金岭乡 13.1 km 抵炯拉措看蓝冰墙，傍晚宿边坝。",
+        fromId: "niwu",
+        toId: "bianba",
+        routeKeys: ["d4_yiga", "d4_bianba"]
+      },
+      {
+        id: "d5",
+        short: "12/30 D5",
+        date: "12/30 周三",
+        color: "#ea580c",
+        title: "边坝 → 萨普神山（外湖）→ 比如县",
+        driveText: "267.3 km · 6小时01分",
+        stay: "宿：比如县城（4000m）· 8:00 边坝出发，午间畅游萨普外湖",
+        alert: "冬游免 138 元门票，购 45 元观光车进 4700m 外湖；2026 官方公告冰川核心区已封禁禁入！",
+        fromId: "bianba",
+        toId: "biru",
+        routeKeys: ["d5_sapu"]
+      },
+      {
+        id: "d6",
+        short: "12/31 跨年",
+        date: "12/31 周四",
+        color: "#e11d48",
+        title: "比如 → 达木寺骷髅墙 & 怒江第一湾 → 那曲 → 当雄",
+        driveText: "386.7 km · 6小时30分（含 173 km 高速）",
+        stay: "宿：当雄县城（4200m 全程最高宿地，务必供氧地暖）· 或宿那曲少开 2h",
+        alert: "达木寺骷髅墙由寺僧开门入园，园内严禁拍照、录像与喧哗！",
+        fromId: "biru",
+        toId: "damxung",
+        routeKeys: ["d6"]
+      },
+      {
+        id: "d7",
+        short: "01/01 元旦",
+        date: "01/01 周五",
+        color: "#9333ea",
+        title: "当雄 → 纳木错北岸 · 圣象天门 → G6 高速 → 拉萨",
+        driveText: "357.0 km · 5小时28分（¥0）",
+        stay: "宿：拉萨市区（3650m）· 降海拔 550m，晚逛八廓街拍布宫夜景",
+        alert: "圣象天门冬游免 80 元门票（观光车 140 + 摆渡 25 自愿选购，严禁踏冰）；若北岸风雪临时管制可无缝切换南岸扎西半岛（85 元观光车）。",
+        fromId: "damxung",
+        toId: "lhasa",
+        routeKeys: ["d7_damxung_sx", "d7_sx_core", "d7_sx_lhasa", "d7"]
+      },
+      {
+        id: "d8",
+        short: "01/02 D8",
+        date: "01/02 周六",
+        color: "#4f46e5",
+        title: "拉萨完整人文慢游：布达拉宫 + 甘丹寺 / 色拉寺 / 大昭寺",
+        driveText: "市区 0 km（可选甘丹寺单程 60.4 km / 1h15m）",
+        stay: "宿：拉萨市区（3650m）· 周六布达拉宫正常开放（提前 10 天预约）",
+        fromId: "lhasa",
+        toId: "gandan",
+        routeKeys: ["d8_gandan"]
+      },
+      {
+        id: "d9",
+        short: "01/03 返程",
+        date: "01/03 周日",
+        color: "#475569",
+        title: "拉萨市区 → 拉萨贡嘎机场（异地还车返程）",
+        driveText: "59.2 km · 53分钟（¥0）",
+        stay: "睡到自然醒，提前预留 1 小时办理拉萨异地还车验车，圆满返程",
+        fromId: "lhasa",
+        toId: "ls_airport",
+        routeKeys: ["d9"]
+      }
+    ];
+
+    const SPOTS = [
+      { id: "lz_airport", order: "1", days: ["d0"], dateTag: "12/25 落地", name: "林芝米林机场", category: "接机交车取氧", altitude: "2950m", lnglat: [94.336848, 29.301581], latlng: [29.301581, 94.336848], color: "#0284c7", bg: "#e0f2fe", desc: "地面接机人员备好硬派四驱越野车与氧气物资，验车后直接进大峡谷（早航班可顺路逛喇嘛岭寺）。", tip: "交车务必确认：四驱、匹配尺寸防滑链、-25℃ 玻璃水、备胎与拉萨还车协议。" },
+      { id: "dalin", order: "2", days: ["d0", "d1"], dateTag: "12/25 宿 · 2900m", name: "达林村（雅鲁藏布大峡谷）", category: "南迦巴瓦日落+日出", altitude: "2900m", lnglat: [94.892744, 29.612164], latlng: [29.612164, 94.892744], color: "#0284c7", bg: "#e0f2fe", desc: "距林芝机场仅 90.3 km（2h16m），比索松村更深更静，正对南迦巴瓦峰，12/25 日落 + 12/26 日出双保险看金山！", tip: "冬游西藏大峡谷免大门票，首晚 2900m 低海拔休整极舒适。" },
+      { id: "lulang", order: "3", days: ["d1"], dateTag: "12/26 D1", name: "鲁朗小镇（经色季拉山 4728m）", category: "石锅鸡 · 雪松林海", altitude: "3380m", lnglat: [94.725708, 29.729677], latlng: [29.729677, 94.725708], color: "#0891b2", bg: "#cffafe", desc: "从达林村翻越 4728m 色季拉山口抵达，中午必吃正宗热乎鲁朗石锅鸡。", tip: "冬季色季拉山口早晚易结暗冰，建议 8:45 从达林村出发、中午前后翻越。" },
+      { id: "guxiang", order: "4", days: ["d1"], dateTag: "12/26 D1", name: "古乡湖景区（经通麦大桥）", category: "G318 冰川堰塞湖", altitude: "2600m", lnglat: [95.482351, 29.899066], latlng: [29.899066, 95.482351], color: "#0891b2", bg: "#cffafe", desc: "318 国道旁的冰川堰塞湖，下午停靠 20 分钟拍雪峰原始云杉倒影。", tip: "距波密县城仅 32.8 km（39 分钟），轻松收尾进城吃晚饭。" },
+      { id: "bomi", order: "5", days: ["d1", "d2"], dateTag: "12/26 宿 · 2725m", name: "波密县城（扎木镇）", category: "天然氧吧补给点", altitude: "2725m", lnglat: [95.768439, 29.859751], latlng: [29.859751, 95.768439], color: "#0891b2", bg: "#cffafe", desc: "「西藏小瑞士」，全线海拔最舒适的补给大本营；12/27 下午离开前务必在此加满油箱。", tip: "餐饮住宿成熟，推荐墨脱石锅鸡与藏香猪。" },
+      { id: "qingduo", order: "6", days: ["d2"], dateTag: "12/27 D2", name: "倾多寺", category: "波密百年古寺", altitude: "2820m", lnglat: [95.606987, 30.049937], latlng: [30.049937, 95.606987], color: "#0f766e", bg: "#ccfbf1", desc: "距波密县城仅 36.1 km（48 分钟），格鲁派百年清幽古寺，就在前往白普隆沟的 405 乡道必经之路上！", tip: "进殿请摘帽、不踩门槛、殿内不拍照。" },
+      { id: "baipulong", order: "7", days: ["d2"], dateTag: "12/27 D2", name: "白普隆沟（玉许乡白玉村）", category: "雪牧场 · 蓝冰湖", altitude: "3500m", lnglat: [95.516497, 30.097118], latlng: [30.097118, 95.516497], color: "#0f766e", bg: "#ccfbf1", desc: "距波密 53.7 km（1h15m），集雪山、原始森林、高山牧场与白普隆冰川蓝冰湖于一体。", tip: "⚠️ 每日 08:00–14:00 允许驾车进山，14:00 后只出不进；冬季轻松玩牧场与前段冰湖（~30分钟步程）。" },
+      { id: "yigong", order: "8", days: ["d2", "d3"], dateTag: "12/27 宿 · 2250m", name: "易贡乡（易贡湖 & 茶场）", category: "全程最低暖谷", altitude: "2250m", lnglat: [94.817325, 30.267261], latlng: [30.267261, 94.817325], color: "#16a34a", bg: "#dcfce7", desc: "波密下午驱车 129.7 km（2h57m）抵易贡藏布峡谷门户，海拔仅 2250m 极其暖和，可逛高原有机茶场与易贡湖。", tip: "当晚务必向民宿/卡点核实次日「八盖→尼屋」是否积雪通车。" },
+      { id: "niwu", order: "9", days: ["d3", "d4"], dateTag: "12/28 宿 · 3600m", name: "嘉黎 · 尼屋乡", category: "易贡藏布穿越终点", altitude: "3600m", lnglat: [93.987125, 30.482025], latlng: [30.482025, 93.987125], color: "#16a34a", bg: "#dcfce7", desc: "易贡 → 铁壁峡谷 → 八盖乡 → 尼屋乡全程 111.1 km（4h41m），直接省去绕洛隆 160+ km 与一整天时间！", tip: "后段八盖→尼屋约 50 km 碎石临崖土路务必白天慢行；如封路可点击「冬季 Plan B」查看洛隆绕行线。" },
+      { id: "yiga", order: "10", days: ["d4"], dateTag: "12/29 D4 上午", name: "依嘎冰川（尼屋乡依嘎村）", category: "13条悬冰舌 · 冰瀑", altitude: "4100m", lnglat: [93.60867, 30.366737], latlng: [30.366737, 93.60867], color: "#ca8a04", bg: "#fef9c3", desc: "从尼屋乡深入尼屋藏布峡谷约 48 km（硬派四驱单程约 1.5h），13 条震撼冰舌从 6550m 初切波峰倾泻而下！", tip: "碎石土路颠簸慢行；仅在观景台外围拍摄，严禁踏上冰川冰面。建议 12:00 前返抵尼屋午餐。" },
+      { id: "jionglacuo", order: "11", days: ["d4"], dateTag: "12/29 D4 下午", name: "炯拉措（边坝金岭乡）", category: "开车直达蓝冰墙", altitude: "4000m", lnglat: [94.471625, 30.667825], latlng: [30.667825, 94.471625], color: "#ca8a04", bg: "#fef9c3", desc: "尼屋走 G349 经金岭乡仅 76.0 km（1h49m）即达！无需长途徒步，四驱车直抵湖畔近赏千年蓝冰墙与湿地冰湖。", tip: "金岭乡至湖边最后 13 km 为半程砂石土路；游毕经夏贡拉山隧道 2h05m 抵边坝入住。" },
+      { id: "bianba", order: "12", days: ["d4", "d5"], dateTag: "12/29 宿 · 3650m", name: "边坝县城", category: "川藏中线舒适宿地", altitude: "3650m", lnglat: [94.707803, 30.934026], latlng: [30.934026, 94.707803], color: "#ca8a04", bg: "#fef9c3", desc: "海拔 3650m 与尼屋持平，连睡两晚 3600m 级完美适应高原，酒店餐饮远胜 4100m 羊秀乡，且顺路经过三色湖。", tip: "次日 8:00 加满油沿 G558 出发直奔萨普神山（3h53m）。" },
+      { id: "sapu", order: "13", days: ["d5"], dateTag: "12/30 D5", name: "萨普神山（游客中心→外湖）", category: "6956m 金字塔雪山", altitude: "4700m", lnglat: [93.794692, 31.080307], latlng: [31.080307, 93.794692], color: "#ea580c", bg: "#ffedd5", desc: "边坝沿 G558 174 km（3h53m）抵游客中心，冬游免 138 元门票、换 45 元往返观光车入 4700m 外湖赏金字塔圣峰与冻湖。", tip: "⚠️ 2026 官方公告冰川核心区已封禁禁入！外湖冬季常达 -20℃，务必戴防风面罩、羽绒服与氧气。" },
+      { id: "biru", order: "14", days: ["d5", "d6"], dateTag: "12/30 宿 · 4000m", name: "比如县城", category: "藏北中转宿地", altitude: "4000m", lnglat: [93.681265, 31.478589], latlng: [31.478589, 93.681265], color: "#ea580c", bg: "#ffedd5", desc: "萨普出发仅 93.2 km（2h18m）即达，首次跨入 4000m 住宿，早早休息避免连轴疲劳。", tip: "优先预订带地暖/暖气 + 弥散供氧的酒店。" },
+      { id: "skull", order: "15", days: ["d6"], dateTag: "12/31 D6 上午", name: "达木寺骷髅墙（& 怒江第一湾）", category: "天葬文化遗址", altitude: "3980m", lnglat: [93.251562, 31.525026], latlng: [31.525026, 93.251562], color: "#e11d48", bg: "#ffe4e6", desc: "距比如县城仅 52.2 km（1h08m），茶曲乡多多卡天葬台遗址，镶嵌逾千具头骨，由寺僧开门带领合规参观；顺路看怒江第一湾。", tip: "⚠️ 园内严禁拍照、录像与喧哗，请务必尊重当地宗教信仰与逝者！" },
+      { id: "naqu", order: "16", days: ["d6"], dateTag: "12/31 D6 中午", name: "那曲市", category: "午餐补给 · 上G6高速", altitude: "4500m", lnglat: [92.051475, 31.477872], latlng: [31.477872, 92.051475], color: "#e11d48", bg: "#ffe4e6", desc: "骷髅墙至那曲 161.3 km（3h25m），地级市午餐加油后驶上免费 G6 京藏高速一路南下当雄。", tip: "若当日想少开 2 小时，也可直接住那曲市（4500m 供氧酒店多）跨年。" },
+      { id: "damxung", order: "17", days: ["d6", "d7"], dateTag: "12/31 跨年 · 4200m", name: "当雄县城", category: "全程最高宿地", altitude: "4200m", lnglat: [91.100879, 30.47173], latlng: [30.47173, 91.100879], color: "#e11d48", bg: "#ffe4e6", desc: "那曲走 G6 免费高速仅 172.8 km（2h02m）即达，距纳木错景区集散中心仅约 40 分钟，跨年夜住供氧酒店。", tip: "全线最高住宿夜（4200m），早休息、多喝温水，备好次早翻 5190m 那根拉山口。" },
+      { id: "sx", order: "18", days: ["d7"], dateTag: "01/01 元旦核心", name: "纳木错 · 圣象天门（北岸）", category: "巨象石门 · 三生石", altitude: "4720m", lnglat: [90.510294, 30.818695], latlng: [30.818695, 90.510294], color: "#9333ea", bg: "#f3e8ff", desc: "当雄出发 95.2 km（1h43m）抵圣象天门游客接待中心，换乘景区观光车打卡藏北顶流天然巨象石门、三生石与冰封纳木错全景！", tip: "冬游免 80 元门票（景交 140 + 摆渡 25 自愿选购）；湖面结冰严禁踏冰！如当日北岸大雪管制可改去南岸扎西半岛。" },
+      { id: "namtso", order: "18B", days: ["d7"], dateTag: "01/01 顺路备选", name: "纳木错 · 扎西半岛（南岸）", category: "南岸冰湖备选", altitude: "4718m", lnglat: [91.088991, 30.735069], latlng: [30.735069, 91.088991], color: "#a855f7", bg: "#f3e8ff", desc: "如元旦北岸圣象天门遇风雪临时管制，或返程时间充裕，可顺路切入南岸扎西半岛（冬游免门票，85 元观光车）！", tip: "距当雄仅 40 分钟，须翻越 5190m 那根拉山口，严禁踏冰。" },
+      { id: "lhasa", order: "19", days: ["d7", "d8", "d9"], dateTag: "01/01–02 连住 · 3650m", name: "拉萨（布达拉宫 · 八廓街）", category: "人文慢游收官", altitude: "3650m", lnglat: [91.118222, 29.651264], latlng: [29.651264, 91.118222], color: "#4f46e5", bg: "#e0e7ff", desc: "纳木错沿 G6 免费高速 205.2 km（2h54m）轻松降回 3650m！01/02 完整一整天逛布达拉宫、药王山、色拉寺辩经与八廓街。", tip: "布达拉宫免费不免票，务必提前约 10 天在官方微信小程序抢约 01/02（周六）上午场！" },
+      { id: "gandan", order: "G", days: ["d8"], dateTag: "01/02 可选古寺", name: "甘丹寺（旺波日山）", category: "格鲁派六大寺之首", altitude: "4300m", lnglat: [91.477039, 29.755844], latlng: [29.755844, 91.477039], color: "#4f46e5", bg: "#e0e7ff", desc: "距拉萨仅 60.4 km（1h15m），建于 4300m 山脊之上的宏伟古寺群，俯瞰拉萨河谷气势无双。", tip: "01/02 下午可自选前往，或留在拉萨市区逛色拉寺（辩经）+ 大昭寺。" },
+      { id: "ls_airport", order: "20", days: ["d9"], dateTag: "01/03 返程", name: "拉萨贡嘎国际机场", category: "异地还车乘机", altitude: "3570m", lnglat: [90.907599, 29.294506], latlng: [29.294506, 90.907599], color: "#475569", bg: "#f1f5f9", desc: "距拉萨市区 59.2 km（53 分钟），办理 SUV 拉萨异地还车手续后轻松飞回家。", tip: "建议比航班起飞提前 2.5 小时出发，预留 1 小时交车验车时间。" }
+    ];
+
+    const ANCHOR_IDS = new Set(["dalin", "bomi", "niwu", "sapu", "sx", "lhasa"]);
+
+    let currentDay = "all";
+    let selectedSpotId = "dalin";
+    let selectedNightIdx = 0;
+    let currentLayerMode = "sat";
+    let showDayPeaks = false;
+    let showPlanB = false;
+
+    const dayTabsEl = document.getElementById("day-tabs");
+    const dayBannerEl = document.getElementById("day-banner");
+    const spotListEl = document.getElementById("spot-list");
+    const toastEl = document.getElementById("toast");
+    const sidebarEl = document.getElementById("sidebar");
+    const openSidebarBtn = document.getElementById("open-sidebar-btn");
+
+    // Initialize Leaflet map (pure DOM <img> tiles, 100% CSP-safe on docs.qq.com)
+    const map = L.map("map-container", {
+      center: [30.3, 93.4],
+      zoom: 7,
+      minZoom: 5,
+      maxZoom: 17,
+      zoomControl: false,
+      attributionControl: true
+    });
+
+    L.control.zoom({ position: "bottomright" }).addTo(map);
+    L.control.scale({ imperial: false, position: "bottomright" }).addTo(map);
+
+    function createResilientTileLayer(url, options) {
+      const layer = L.tileLayer(url, Object.assign({
+        keepBuffer: 4,
+        updateWhenIdle: false,
+        crossOrigin: false
+      }, options));
+      layer.on("tileerror", (ev) => {
+        const tile = ev.tile;
+        if (!tile) return;
+        const tries = Number(tile.dataset.retry || "0");
+        if (tries >= 2) return;
+        tile.dataset.retry = String(tries + 1);
+        setTimeout(() => {
+          const base = tile.src.split("&_r=")[0];
+          tile.src = base + (base.includes("?") ? "&_r=" : "?_r=") + (tries + 1);
+        }, 450 * (tries + 1));
+      });
+      return layer;
+    }
+
+    const amapSatBase = createResilientTileLayer(
+      "https://webst0{s}.is.autonavi.com/appmaptile?style=6&x={x}&y={y}&z={z}",
+      { subdomains: ["1", "2", "3", "4"], maxZoom: 17, attribution: "卫星底图 © 高德地图" }
+    );
+    const amapRoadOverlay = createResilientTileLayer(
+      "https://webst0{s}.is.autonavi.com/appmaptile?style=8&x={x}&y={y}&z={z}",
+      { subdomains: ["1", "2", "3", "4"], maxZoom: 17, opacity: 0.92 }
+    );
+    const satGroup = L.layerGroup([amapSatBase, amapRoadOverlay]);
+
+    const topoBase = createResilientTileLayer(
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}",
+      { maxZoom: 16, attribution: "山体地形 © Esri · 路网 © 高德地图" }
+    );
+    const topoRoadOverlay = createResilientTileLayer(
+      "https://webst0{s}.is.autonavi.com/appmaptile?style=8&x={x}&y={y}&z={z}",
+      { subdomains: ["1", "2", "3", "4"], maxZoom: 17, opacity: 0.85 }
+    );
+    const topoGroup = L.layerGroup([topoBase, topoRoadOverlay]);
+
+    const amapStdBase = createResilientTileLayer(
+      "https://webrd0{s}.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x={x}&y={y}&z={z}",
+      { subdomains: ["1", "2", "3", "4"], maxZoom: 17, attribution: "标准底图 © 高德地图" }
+    );
+
+    const LAYER_GROUPS = { sat: satGroup, topo: topoGroup, std: amapStdBase };
+    const routeLayerGroup = L.layerGroup().addTo(map);
+    const markerLayerGroup = L.layerGroup().addTo(map);
+    const markersById = new Map();
+
+    function showToast(msg, duration = 2300) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => toastEl.classList.remove("show"), duration);
+    }
+
+    function getMarkerNavUrl(spot) {
+      const [lng, lat] = spot.lnglat;
+      return `https://uri.amap.com/marker?position=${lng},${lat}&name=${encodeURIComponent(spot.name)}&coordinate=gaode&callnative=1`;
+    }
+
+    function getDrivingNavUrl(fromSpot, toSpot) {
+      const [flng, flat] = fromSpot.lnglat;
+      const [tlng, tlat] = toSpot.lnglat;
+      return `https://uri.amap.com/navigation?from=${flng},${flat},${encodeURIComponent(fromSpot.name)}&to=${tlng},${tlat},${encodeURIComponent(toSpot.name)}&mode=car&policy=1&coordinate=gaode&callnative=1`;
+    }
+
+    function getVisibleSpots() {
+      if (currentDay === "all") return SPOTS.filter((s) => s.id !== "gandan");
+      return SPOTS.filter((s) => s.days.includes(currentDay));
+    }
+
+    function getFitPadding() {
+      const isMobile = window.innerWidth <= 820;
+      const isCollapsed = sidebarEl.classList.contains("collapsed");
+      if (isCollapsed) {
+        return { paddingTopLeft: [76, 58], paddingBottomRight: [74, 48] };
+      }
+      if (isMobile) {
+        const bottomPad = Math.min(Math.round(window.innerHeight * 0.49) + 26, Math.max(120, window.innerHeight - 170));
+        return { paddingTopLeft: [72, 54], paddingBottomRight: [70, bottomPad] };
+      }
+      const leftPad = Math.min(458, Math.max(250, Math.round(window.innerWidth * 0.45)));
+      return { paddingTopLeft: [leftPad, 64], paddingBottomRight: [76, 50] };
+    }
+
+    function fitBoundsPoints(latlngs, animate = true) {
+      if (!latlngs || !latlngs.length) return;
+      const bounds = L.latLngBounds(latlngs);
+      const { paddingTopLeft, paddingBottomRight } = getFitPadding();
+      map.fitBounds(bounds, { paddingTopLeft, paddingBottomRight, maxZoom: 11, animate });
+    }
+
+    function drawPolyline(points, color, weight = 4.2, dashed = false) {
+      L.polyline(points, {
+        color: "#ffffff",
+        weight: weight + 2.6,
+        opacity: 0.72,
+        lineJoin: "round",
+        lineCap: "round"
+      }).addTo(routeLayerGroup);
+
+      return L.polyline(points, {
+        color,
+        weight,
+        opacity: 0.96,
+        dashArray: dashed ? "8, 7" : null,
+        lineJoin: "round",
+        lineCap: "round"
+      }).addTo(routeLayerGroup);
+    }
+
+    function altZoneColor(alt) {
+      if (alt < 3000) return "#16a34a";
+      if (alt <= 3800) return "#d97706";
+      return "#dc2626";
+    }
+
+    // Dedicated Nightly Sleeping Altitude Chart (SVG)
+    function renderSleepAltitudeChart() {
+      const svg = document.getElementById("sleep-alt-svg");
+      const detailEl = document.getElementById("sleep-alt-detail");
+      const W = 366, H = 138;
+      const padL = 32, padR = 16, padT = 18, padB = 34;
+      const minA = 1800, maxA = showDayPeaks ? 5450 : 4650;
+      const xOf = (i) => padL + (i / (NIGHT_STAYS.length - 1)) * (W - padL - padR);
+      const yOf = (a) => padT + (1 - (a - minA) / (maxA - minA)) * (H - padT - padB);
+
+      const y3000 = yOf(3000);
+      const y3800 = yOf(3800);
+      const bottomY = H - padB;
+
+      // Colored altitude risk bands
+      let bands = `
+        <rect x="${padL}" y="${padT}" width="${W - padL - padR}" height="${Math.max(0, y3800 - padT)}" fill="#fee2e2" opacity="0.45"/>
+        <rect x="${padL}" y="${y3800}" width="${W - padL - padR}" height="${Math.max(0, y3000 - y3800)}" fill="#fef3c7" opacity="0.42"/>
+        <rect x="${padL}" y="${y3000}" width="${W - padL - padR}" height="${Math.max(0, bottomY - y3000)}" fill="#dcfce7" opacity="0.48"/>
+      `;
+
+      let grid = "";
+      const ticks = showDayPeaks ? [2000, 3000, 4000, 5000] : [2000, 3000, 3800, 4500];
+      ticks.forEach((t) => {
+        const y = yOf(t).toFixed(1);
+        grid += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#cbd5e1" stroke-dasharray="3,3" stroke-width="0.8"/>`;
+        grid += `<text x="${padL - 4}" y="${Number(y) + 3}" text-anchor="end" font-size="8.2" fill="#64748b">${(t/1000).toFixed(t % 1000 === 0 ? 0 : 1)}k</text>`;
+      });
+
+      const pts = NIGHT_STAYS.map((n, i) => [xOf(i), yOf(n.alt)]);
+      const lineD = pts.map((p, i) => `${i === 0 ? "M" : "L"}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(" ");
+      const areaD = `${lineD} L${pts[pts.length - 1][0].toFixed(1)},${bottomY} L${pts[0][0].toFixed(1)},${bottomY} Z`;
+
+      let dayPeakSvg = "";
+      if (showDayPeaks) {
+        const pPts = NIGHT_STAYS.map((n, i) => [xOf(i), yOf(n.dayPeak)]);
+        const pLine = pPts.map((p, i) => `${i === 0 ? "M" : "L"}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(" ");
+        dayPeakSvg += `<path d="${pLine}" fill="none" stroke="#ea580c" stroke-width="1.3" stroke-dasharray="4,3" opacity="0.85"/>`;
+        NIGHT_STAYS.forEach((n, i) => {
+          if (n.dayPeak - n.alt >= 500) {
+            const [px, py] = pPts[i];
+            dayPeakSvg += `<rect x="${(px - 3).toFixed(1)}" y="${(py - 3).toFixed(1)}" width="6" height="6" transform="rotate(45 ${px.toFixed(1)} ${py.toFixed(1)})" fill="#ea580c" stroke="#fff" stroke-width="0.8"/>`;
+            dayPeakSvg += `<text x="${px.toFixed(1)}" y="${(py - 5).toFixed(1)}" text-anchor="middle" font-size="7.4" font-weight="700" fill="#c2410c">${n.dayPeak}</text>`;
+          }
+        });
+      }
+
+      let dots = "";
+      NIGHT_STAYS.forEach((n, i) => {
+        const [x, y] = pts[i];
+        const col = altZoneColor(n.alt);
+        const isSel = i === selectedNightIdx;
+        dots += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${isSel ? 5.5 : 4.2}" fill="${col}" stroke="#ffffff" stroke-width="${isSel ? 2.2 : 1.5}" style="cursor:pointer" data-night-idx="${i}"/>`;
+        dots += `<text x="${x.toFixed(1)}" y="${(y - 7).toFixed(1)}" text-anchor="middle" font-size="${isSel ? 8.8 : 7.8}" font-weight="800" fill="${col}">${n.alt}</text>`;
+        dots += `<text x="${x.toFixed(1)}" y="${H - 18}" text-anchor="middle" font-size="8" font-weight="${isSel ? 800 : 600}" fill="${isSel ? "#0f172a" : "#334155"}">${n.name}</text>`;
+        dots += `<text x="${x.toFixed(1)}" y="${H - 6}" text-anchor="middle" font-size="7.4" fill="#64748b">${n.date}</text>`;
+      });
+
+      svg.innerHTML = `
+        <defs>
+          <linearGradient id="sleepGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#0f766e" stop-opacity="0.28"/>
+            <stop offset="100%" stop-color="#0f766e" stop-opacity="0.03"/>
+          </linearGradient>
+        </defs>
+        ${bands}
+        ${grid}
+        <path d="${areaD}" fill="url(#sleepGrad)"/>
+        <path d="${lineD}" fill="none" stroke="#0f766e" stroke-width="2.2" stroke-linejoin="round"/>
+        ${dayPeakSvg}
+        ${dots}
+      `;
+
+      svg.querySelectorAll("circle[data-night-idx]").forEach((c) => {
+        c.addEventListener("click", () => {
+          const idx = Number(c.getAttribute("data-night-idx"));
+          const stay = NIGHT_STAYS[idx];
+          selectedNightIdx = idx;
+          currentDay = stay.dayId;
+          selectedSpotId = stay.spotId;
+          renderDayTabs();
+          renderSleepAltitudeChart();
+          renderDayBanner();
+          renderSpotList();
+          syncMap(true);
+          setTimeout(() => focusSpot(stay.spotId, true), 350);
+        });
+      });
+
+      // Render active night detail bar
+      const cur = NIGHT_STAYS[selectedNightIdx] || NIGHT_STAYS[0];
+      const prev = selectedNightIdx > 0 ? NIGHT_STAYS[selectedNightIdx - 1] : null;
+      const diff = prev ? cur.alt - prev.alt : 0;
+      const diffLabel = prev
+        ? (diff > 0 ? `较前晚 +${diff}m` : diff < 0 ? `较前晚 ${diff}m` : "较前晚 持平")
+        : "首晚低海拔适应";
+      const diffBg = diff >= 800 ? "#fee2e2" : diff > 0 ? "#fef3c7" : "#dcfce7";
+      const diffCol = diff >= 800 ? "#b91c1c" : diff > 0 ? "#92400e" : "#15803d";
+
+      detailEl.innerHTML = `
+        <span><strong>第 ${cur.night} 晚（${cur.date} ${cur.name} · ${cur.alt}m）</strong>：${cur.note}</span>
+        <span class="delta-badge" style="background:${diffBg};color:${diffCol}">${diffLabel}</span>
+      `;
+    }
+
+    function createPinIcon(spot, selected) {
+      const compact = currentDay === "all" && !selected && !ANCHOR_IDS.has(spot.id) && map.getZoom() <= 7;
+      const shortMap = {
+        lz_airport: "林芝机场",
+        dalin: "达林村",
+        lulang: "鲁朗",
+        guxiang: "古乡湖",
+        bomi: "波密",
+        qingduo: "倾多寺",
+        baipulong: "白普隆沟",
+        yigong: "易贡乡",
+        niwu: "尼屋乡",
+        yiga: "依嘎冰川",
+        jionglacuo: "炯拉措",
+        bianba: "边坝",
+        sapu: "萨普神山",
+        biru: "比如",
+        skull: "骷髅墙",
+        naqu: "那曲",
+        damxung: "当雄",
+        sx: "圣象天门",
+        namtso: "扎西半岛",
+        lhasa: "拉萨",
+        gandan: "甘丹寺",
+        ls_airport: "贡嘎机场"
+      };
+      const label = shortMap[spot.id] || spot.name;
+      return L.divIcon({
+        className: "trip-div-icon",
+        iconSize: [0, 0],
+        iconAnchor: [0, 0],
+        popupAnchor: [0, -28],
+        html: `
+          <div class="map-pin ${selected ? "selected" : ""}" style="--pin-color:${spot.color}">
+            <div class="map-pin-bubble ${compact ? "compact" : ""}">
+              <span class="map-pin-num">${spot.order}</span>
+              ${compact ? "" : `<span class="map-pin-label">${label}</span>`}
+            </div>
+            <div class="map-pin-tail"></div>
+          </div>
+        `
+      });
+    }
+
+    function buildPopupHtml(spot) {
+      return `
+        <div>
+          <div class="iw-header">
+            <div class="iw-title">${spot.order}. ${spot.name}</div>
+            <span class="iw-tag" style="background:${spot.bg};color:${spot.color}">${spot.category}</span>
+          </div>
+          <div class="iw-meta">🗓️ ${spot.dateTag} · ⛰️ 海拔 ${spot.altitude}</div>
+          <div class="iw-desc">${spot.desc}</div>
+          <div class="iw-tip">💡 ${spot.tip}</div>
+          <div class="iw-actions">
+            <a class="iw-nav" href="${getMarkerNavUrl(spot)}" target="_blank" rel="noopener noreferrer">🧭 高德地图定位</a>
+            <button class="iw-drive" type="button" onclick="window.__fitCurrent()">🎯 回到视野</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderDayTabs() {
+      dayTabsEl.innerHTML = "";
+      DAYS.forEach((d) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "day-tab" + (d.id === currentDay ? " active" : "");
+        btn.style.setProperty("--tab-color", d.color);
+        btn.innerHTML = `<span class="day-dot"></span><span>${d.short}</span>`;
+        btn.addEventListener("click", () => {
+          currentDay = d.id;
+          const matchNight = NIGHT_STAYS.findIndex((n) => n.dayId === d.id);
+          if (matchNight !== -1) selectedNightIdx = matchNight;
+          renderDayTabs();
+          renderSleepAltitudeChart();
+          renderDayBanner();
+          renderSpotList();
+          syncMap(true);
+        });
+        dayTabsEl.appendChild(btn);
+      });
+    }
+
+    function renderDayBanner() {
+      const d = DAYS.find((item) => item.id === currentDay) || DAYS[0];
+      let actionsHtml = "";
+      if (d.fromId && d.toId) {
+        const fs = SPOTS.find((s) => s.id === d.fromId);
+        const ts = SPOTS.find((s) => s.id === d.toId);
+        if (fs && ts) {
+          actionsHtml += `<a class="mini-btn primary" href="${getDrivingNavUrl(fs, ts)}" target="_blank" rel="noopener noreferrer">🧭 高德全程导航</a>`;
+        }
+      }
+      if (d.hasPlanB) {
+        actionsHtml += `<button class="branch-chip ${showPlanB ? "active" : ""}" type="button" id="toggle-planb-btn">❄️ ${showPlanB ? "隐藏" : "叠加"}冬季 Plan B（波密→洛隆→边坝 414.7km）</button>`;
+      }
+
+      dayBannerEl.innerHTML = `
+        <div class="day-banner-top">
+          <div class="day-banner-title">${d.date} · ${d.title}</div>
+          <span class="day-banner-drive">${d.driveText}</span>
+        </div>
+        <div class="day-banner-meta">${d.stay}</div>
+        ${d.alert ? `<div class="day-banner-alert">${d.alert}</div>` : ""}
+        ${actionsHtml ? `<div class="day-banner-actions">${actionsHtml}</div>` : ""}
+      `;
+
+      const pbBtn = document.getElementById("toggle-planb-btn");
+      if (pbBtn) {
+        pbBtn.addEventListener("click", () => {
+          showPlanB = !showPlanB;
+          renderDayBanner();
+          syncMap(true);
+          showToast(showPlanB ? "已叠加冬季大雪绕行 Plan B：波密→洛隆→边坝（虚线）" : "已隐藏洛隆绕行线");
+        });
+      }
+    }
+
+    function renderSpotList() {
+      const visible = getVisibleSpots();
+      spotListEl.innerHTML = "";
+      visible.forEach((spot) => {
+        const card = document.createElement("div");
+        card.className = "spot-card" + (spot.id === selectedSpotId ? " active" : "");
+        card.dataset.id = spot.id;
+        card.innerHTML = `
+          <div class="spot-top">
+            <div class="spot-index" style="background:${spot.color}">${spot.order}</div>
+            <div class="spot-main">
+              <div class="spot-title-row">
+                <div class="spot-name">${spot.name}</div>
+                <span class="spot-day-tag" style="background:${spot.bg};color:${spot.color}">${spot.dateTag}</span>
+              </div>
+              <div class="spot-meta">
+                <span>⛰️ 海拔 ${spot.altitude}</span>
+                <span>🏷️ ${spot.category}</span>
+              </div>
+              <div class="spot-desc">${spot.desc}</div>
+              <div class="spot-actions">
+                <a class="mini-btn primary" href="${getMarkerNavUrl(spot)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">🧭 高德定位</a>
+                <button class="mini-btn" type="button" data-focus="${spot.id}">📍 地图聚焦</button>
+              </div>
+            </div>
+          </div>
+        `;
+        card.addEventListener("click", () => focusSpot(spot.id, true));
+        card.querySelector("[data-focus]").addEventListener("click", (e) => {
+          e.stopPropagation();
+          focusSpot(spot.id, true);
+        });
+        spotListEl.appendChild(card);
+      });
+    }
+
+    function syncMap(shouldFit = true, animate = true) {
+      markerLayerGroup.clearLayers();
+      routeLayerGroup.clearLayers();
+      markersById.clear();
+
+      const allFitPts = [];
+      const dayConfigs = currentDay === "all" ? DAYS.filter((d) => d.id !== "all") : [DAYS.find((d) => d.id === currentDay)];
+
+      dayConfigs.forEach((dc) => {
+        if (!dc || !dc.routeKeys) return;
+        dc.routeKeys.forEach((rk) => {
+          if (currentDay === "all" && (rk === "d8_gandan" || rk === "d7")) return;
+          const rt = V7_ROUTES[rk];
+          if (!rt || !rt.points) return;
+          const isBranchTrack = rk === "d2_a" || rk === "d4_yiga" || rk === "d8_gandan" || rk === "d7_sx_core" || rk === "d7";
+          drawPolyline(rt.points, dc.color, currentDay === "all" ? 3.8 : 4.8, isBranchTrack);
+          if (currentDay !== "all") rt.points.forEach((p) => allFitPts.push(p));
+        });
+      });
+
+      if (showPlanB && V7_ROUTES.plan_b && V7_ROUTES.plan_b.points) {
+        drawPolyline(V7_ROUTES.plan_b.points, "#7c3aed", 4.0, true);
+        if (currentDay !== "all") V7_ROUTES.plan_b.points.forEach((p) => allFitPts.push(p));
+      }
+
+      const visible = getVisibleSpots();
+      visible.forEach((spot) => {
+        const m = L.marker(spot.latlng, {
+          icon: createPinIcon(spot, spot.id === selectedSpotId),
+          zIndexOffset: spot.id === selectedSpotId ? 500 : 120
+        });
+        m.bindPopup(buildPopupHtml(spot), { maxWidth: 285, autoPanPaddingTopLeft: [16, 60] });
+        m.on("click", () => focusSpot(spot.id, false));
+        m.addTo(markerLayerGroup);
+        markersById.set(spot.id, m);
+        allFitPts.push(spot.latlng);
+      });
+
+      if (shouldFit && allFitPts.length) {
+        fitBoundsPoints(allFitPts, animate);
+      }
+    }
+
+    function focusSpot(spotId, openPopup = true) {
+      const spot = SPOTS.find((s) => s.id === spotId);
+      if (!spot) return;
+      selectedSpotId = spotId;
+
+      const stayIdx = NIGHT_STAYS.findIndex((n) => n.spotId === spotId);
+      if (stayIdx !== -1) {
+        selectedNightIdx = stayIdx;
+        renderSleepAltitudeChart();
+      }
+
+      renderSpotList();
+      const activeCard = spotListEl.querySelector(`.spot-card[data-id="${spotId}"]`);
+      if (activeCard) activeCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
+
+      markersById.forEach((m, id) => {
+        const s = SPOTS.find((item) => item.id === id);
+        if (!s) return;
+        m.setIcon(createPinIcon(s, id === spotId));
+        m.setZIndexOffset(id === spotId ? 500 : 120);
+      });
+
+      const marker = markersById.get(spotId);
+      map.flyTo(spot.latlng, Math.max(map.getZoom(), 10), { duration: 0.55 });
+      if (openPopup && marker) marker.openPopup();
+    }
+
+    function switchBaseLayer(mode) {
+      if (currentLayerMode === mode) return;
+      map.removeLayer(LAYER_GROUPS[currentLayerMode]);
+      LAYER_GROUPS[mode].addTo(map);
+      currentLayerMode = mode;
+
+      document.getElementById("layer-sat-btn").classList.toggle("active", mode === "sat");
+      document.getElementById("layer-topo-btn").classList.toggle("active", mode === "topo");
+      document.getElementById("layer-std-btn").classList.toggle("active", mode === "std");
+
+      const labels = {
+        sat: "已切换至：高德卫星影像 + 路网标注",
+        topo: "已切换至：山体地形图 + 高德中文路网",
+        std: "已切换至：高德标准地图"
+      };
+      showToast(labels[mode]);
+    }
+
+    window.__fitCurrent = () => syncMap(true, true);
+
+    document.getElementById("layer-sat-btn").addEventListener("click", () => switchBaseLayer("sat"));
+    document.getElementById("layer-topo-btn").addEventListener("click", () => switchBaseLayer("topo"));
+    document.getElementById("layer-std-btn").addEventListener("click", () => switchBaseLayer("std"));
+    document.getElementById("fit-view-btn").addEventListener("click", () => syncMap(true, true));
+
+    document.getElementById("toggle-day-peaks-btn").addEventListener("click", () => {
+      showDayPeaks = !showDayPeaks;
+      document.getElementById("toggle-day-peaks-btn").classList.toggle("active", showDayPeaks);
+      renderSleepAltitudeChart();
+      showToast(showDayPeaks ? "已叠加白天最高点参考（色季拉 4728m / 萨普 4700m / 那根拉 5190m）" : "已切回纯每晚住宿海拔曲线");
+    });
+
+    document.getElementById("tips-toggle-btn").addEventListener("click", () => {
+      const list = document.getElementById("tips-list");
+      const open = list.classList.toggle("open");
+      document.getElementById("tips-arrow").textContent = open ? "收起 ▴" : "展开 ▾";
+    });
+
+    document.getElementById("close-sidebar-btn").addEventListener("click", () => {
+      sidebarEl.classList.add("collapsed");
+      openSidebarBtn.classList.add("visible");
+      setTimeout(() => map.invalidateSize(), 300);
+    });
+
+    openSidebarBtn.addEventListener("click", () => {
+      sidebarEl.classList.remove("collapsed");
+      openSidebarBtn.classList.remove("visible");
+      setTimeout(() => map.invalidateSize(), 300);
+    });
+
+    map.on("zoomend", () => {
+      if (currentDay !== "all") return;
+      markersById.forEach((m, id) => {
+        const s = SPOTS.find((item) => item.id === id);
+        if (!s) return;
+        m.setIcon(createPinIcon(s, id === selectedSpotId));
+      });
+    });
+
+    // Initial render: compute exact overview bounds FIRST, then attach tiles once
+    renderDayTabs();
+    renderSleepAltitudeChart();
+    renderDayBanner();
+    renderSpotList();
+    map.invalidateSize({ animate: false });
+    fitBoundsPoints(SPOTS.filter((s) => s.id !== "gandan").map((s) => s.latlng), false);
+    satGroup.addTo(map);
+    syncMap(false, false);
+  </script>
+</body>
+</html>
